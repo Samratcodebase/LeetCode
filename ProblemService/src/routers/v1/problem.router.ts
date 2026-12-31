@@ -14,3 +14,28 @@ problemRouter.post(
   validateRequestBody(createProblemSchema),
   problemController.createProblem.bind(problemController),
 );
+
+problemRouter.get(
+  "/:id",
+  problemController.getProblemById.bind(problemController),
+);
+problemRouter.get(
+  "/",
+  problemController.searchProblems.bind(problemController),
+);
+problemRouter.put(
+  "/:id",
+  problemController.updateProblem.bind(problemController),
+);
+
+problemRouter.delete(
+  "/:id",
+  problemController.deleteProblem.bind(problemController),
+);
+
+problemRouter.get(
+  "/difficulty/:difficulty",
+  problemController.findByDifficulty.bind(problemController),
+);
+
+export default problemRouter;

@@ -9,7 +9,7 @@ import { SanitizeMarkDown } from "../utils/MarkDown_Sanitizer";
 
 export interface IProblemService {
   createProblem(problem: CreateProblemDto): Promise<ProblemResponseDto>;
-  // getAllProblems(): Promise<ProblemResponseDto[]>;
+  getAllProblems(): Promise<ProblemResponseDto[]>;
   getProblemById(id: string): Promise<ProblemResponseDto | null>;
   updateProblem(
     id: string,
@@ -40,11 +40,11 @@ export class problemService implements IProblemService {
     return await this.problemRepository.createProblem(sanitizedPayload);
   }
 
-  // async getAllProblems(): Promise<ProblemResponseDto[]> {
-  //   await this.problemRepository.getAllProblems();
+  async getAllProblems(): Promise<ProblemResponseDto[]> {
+    const problems = await this.problemRepository.getAllProblems();
 
-  //   return {};
-  // }
+    return problems.problems;
+  }
   async getProblemById(id: string): Promise<ProblemResponseDto | null> {
     return await this.problemRepository.getProblemById(id);
   }
