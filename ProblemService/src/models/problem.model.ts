@@ -5,7 +5,7 @@ export interface ITestCase {
   output: string;
 }
 
-export interface IProblemBase  extends Document {
+export interface IProblemSchema extends Document {
   title: string;
   description: string;
   difficulty: "easy" | "medium" | "hard";
@@ -14,8 +14,6 @@ export interface IProblemBase  extends Document {
   editorial?: string;
   testCase: ITestCase[];
 }
-
-export interface Iproblem extends Document, IProblemBase {}
 
 const TestCaseSchema = new mongoose.Schema<ITestCase>(
   {
@@ -33,7 +31,7 @@ const TestCaseSchema = new mongoose.Schema<ITestCase>(
   // , {_id: false}  //This is Not Generating _id for subdocument, but it is not working as expected
 );
 
-const ProblemSchema = new mongoose.Schema<IProblemBase>(
+const ProblemSchema = new mongoose.Schema<IProblemSchema>(
   {
     title: {
       type: String,
@@ -63,4 +61,4 @@ const ProblemSchema = new mongoose.Schema<IProblemBase>(
 );
 
 ProblemSchema.index({ title: 1, difficulty: 1 }, { unique: true });
-export const Problem = mongoose.model<Iproblem>("Problem", ProblemSchema);
+export const Problem = mongoose.model<IProblemSchema>("Problem", ProblemSchema);

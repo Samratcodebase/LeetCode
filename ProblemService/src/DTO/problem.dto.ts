@@ -1,11 +1,10 @@
-
-import type { IProblemBase } from "../models/problem.model";
+import type { IProblemSchema } from "../models/problem.model";
 
 export type CreateProblemDto = Pick<
-  IProblemBase,
+  IProblemSchema,
   "title" | "description" | "difficulty" | "editorial" | "testCase"
 >;
 
 export type UpdateProblemDto = Partial<CreateProblemDto>;
 
-export type ProblemResponseDto = IProblemBase;
+export type ProblemResponseDto = IProblemSchema;

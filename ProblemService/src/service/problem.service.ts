@@ -5,6 +5,7 @@ import type {
 } from "../DTO/problem.dto";
 import { IProblemRepository } from "../repository/problem.repository";
 import { NotFoundError } from "../utils/errors/app.error";
+import { SanitizeMarkDown } from "../utils/MarkDown_Sanitizer";
 
 export interface IProblemService {
   createProblem(problem: CreateProblemDto): Promise<ProblemResponseDto>;
@@ -25,18 +26,24 @@ export class problemService implements IProblemService {
   private problemRepository: IProblemRepository;
 
   constructor(problemRepo: IProblemRepository) {
-    this.problemRepository = problemRepo;
+    this.problemRepository = problemRepo; // Constructor Based Dependency Injection
   }
 
   async createProblem(problem: CreateProblemDto): Promise<ProblemResponseDto> {
     //Todo Do Mark Down Sanitization
-    return await this.problemRepository.createProblem(problem);
+    const sanitizedPayload = {
+      ...problem,
+      description: await SanitizeMarkDown(problem.description),
+      editorial:
+        problem.editorial && (await SanitizeMarkDown(problem.editorial)),
+    };
+    return await this.problemRepository.createProblem(sanitizedPayload);
   }
 
   async getAllProblems(): Promise<ProblemResponseDto[]> {
-    await this.problemRepository.getAllProblems();
+    const problems = await this.problemRepository.getAllProblems();
 
-    return {};
+    return problems.problems;
   }
   async getProblemById(id: string): Promise<ProblemResponseDto | null> {
     return await this.problemRepository.getProblemById(id);
@@ -54,6 +61,11 @@ export class problemService implements IProblemService {
   }
 
   async deleteProblem(id: string): Promise<ProblemResponseDto | null> {
+    const problem = await this.problemRepository.getProblemById(id);
+    if (!problem) {
+      throw new NotFoundError("Problem Not Found");
+    }
+
     return await this.problemRepository.deleteProblem(id);
   }
 
